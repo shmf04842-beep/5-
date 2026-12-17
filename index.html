@@ -431,7 +431,7 @@
       <h1>تحاضير الخامس العلمي</h1>
       <p>شعبة (ب) • مزامنة مباشرة</p>
     </div>
-    <button class="menu-btn" id="btnMenuOpen" aria-label="القائمة">
+    <button class="menu-btn" id="btnMenuOpen" type="button" aria-label="القائمة">
       <span></span>
       <span></span>
       <span></span>
@@ -443,11 +443,11 @@
   <aside class="drawer" id="drawer">
     <div class="drawer-top">
       <h2>القائمة الرئيسية</h2>
-      <button class="x-btn" id="btnMenuClose" aria-label="إغلاق">×</button>
+      <button class="x-btn" id="btnMenuClose" type="button" aria-label="إغلاق">×</button>
     </div>
-    <button class="drawer-btn active" id="btnGoHome">الرئيسية (التحاضير)</button>
-    <button class="drawer-btn" id="btnGoAdmins">المشرفون المعتمدون</button>
-    <button class="drawer-btn" id="btnGoPanel">لوحة نشر التحاضير</button>
+    <button class="drawer-btn active" id="btnGoHome" type="button">الرئيسية (التحاضير)</button>
+    <button class="drawer-btn" id="btnGoAdmins" type="button">المشرفون المعتمدون</button>
+    <button class="drawer-btn" id="btnGoPanel" type="button">لوحة نشر التحاضير</button>
   </aside>
 
   <main>
@@ -460,15 +460,15 @@
     </div>
 
     <div class="filters" id="filters">
-      <button class="chip active" data-sub="الكل">الكل</button>
-      <button class="chip" data-sub="الأحياء">الأحياء</button>
-      <button class="chip" data-sub="الكيمياء">الكيمياء</button>
-      <button class="chip" data-sub="الفيزياء">الفيزياء</button>
-      <button class="chip" data-sub="الرياضيات">الرياضيات</button>
-      <button class="chip" data-sub="اللغة العربية">اللغة العربية</button>
-      <button class="chip" data-sub="اللغة الإنكليزية">اللغة الإنكليزية</button>
-      <button class="chip" data-sub="الحاسوب">الحاسوب</button>
-      <button class="chip" data-sub="أخرى">أخرى</button>
+      <button class="chip active" type="button" data-sub="الكل">الكل</button>
+      <button class="chip" type="button" data-sub="الأحياء">الأحياء</button>
+      <button class="chip" type="button" data-sub="الكيمياء">الكيمياء</button>
+      <button class="chip" type="button" data-sub="الفيزياء">الفيزياء</button>
+      <button class="chip" type="button" data-sub="الرياضيات">الرياضيات</button>
+      <button class="chip" type="button" data-sub="اللغة العربية">اللغة العربية</button>
+      <button class="chip" type="button" data-sub="اللغة الإنكليزية">اللغة الإنكليزية</button>
+      <button class="chip" type="button" data-sub="الحاسوب">الحاسوب</button>
+      <button class="chip" type="button" data-sub="أخرى">أخرى</button>
     </div>
 
     <section class="grid" id="grid">
@@ -480,7 +480,7 @@
     <div class="modal-box">
       <div class="modal-head">
         <h3>المشرفون المعتمدون</h3>
-        <button class="x-btn" data-close="adminsModal">×</button>
+        <button class="x-btn" type="button" data-close="adminsModal">×</button>
       </div>
       <div class="admin-row">
         <span>حسين علي هادي</span>
@@ -497,7 +497,7 @@
     <div class="modal-box">
       <div class="modal-head">
         <h3 id="panelHeading">دخول المشرفين</h3>
-        <button class="x-btn" data-close="panelModal">×</button>
+        <button class="x-btn" type="button" data-close="panelModal">×</button>
       </div>
 
       <div id="authBox">
@@ -505,7 +505,7 @@
           <label for="secretInput">الرمز السري</label>
           <input type="password" id="secretInput" class="input" placeholder="أدخل الرمز السري" />
         </div>
-        <button class="submit-btn" id="authBtn">دخول</button>
+        <button class="submit-btn" id="authBtn" type="button">دخول</button>
         <div class="feedback err" id="authFeedback"></div>
       </div>
 
@@ -539,7 +539,7 @@
           <label for="bodyInput">تفاصيل التحضير</label>
           <textarea id="bodyInput" class="input" placeholder="اكتب الصفحات والأسئلة والملاحظات..."></textarea>
         </div>
-        <button class="submit-btn" id="sendBtn">نشر التحضير</button>
+        <button class="submit-btn" id="sendBtn" type="button">نشر التحضير</button>
         <div class="feedback" id="sendFeedback"></div>
       </div>
     </div>
@@ -549,9 +549,66 @@
     منصة تحاضير الخامس العلمي (شعبة ب)
   </footer>
 
+  <!-- سكربت القائمة والنوافذ مستقل حتى يشتغل دائماً -->
   <script>
-    const drawer = document.getElementById("drawer");
-    const backdrop = document.getElementById("backdrop");
+    (function () {
+      const drawer = document.getElementById("drawer");
+      const backdrop = document.getElementById("backdrop");
+
+      function setDrawer(open) {
+        if (!drawer || !backdrop) return;
+        drawer.classList.toggle("show", Boolean(open));
+        backdrop.classList.toggle("show", Boolean(open));
+      }
+
+      function showModal(id) {
+        const el = document.getElementById(id);
+        if (el) el.classList.add("show");
+      }
+
+      function hideModal(id) {
+        const el = document.getElementById(id);
+        if (el) el.classList.remove("show");
+      }
+
+      const openBtn = document.getElementById("btnMenuOpen");
+      const closeBtn = document.getElementById("btnMenuClose");
+      const homeBtn = document.getElementById("btnGoHome");
+      const adminsBtn = document.getElementById("btnGoAdmins");
+      const panelBtn = document.getElementById("btnGoPanel");
+
+      if (openBtn) openBtn.addEventListener("click", () => setDrawer(true));
+      if (closeBtn) closeBtn.addEventListener("click", () => setDrawer(false));
+      if (backdrop) backdrop.addEventListener("click", () => setDrawer(false));
+
+      if (homeBtn) homeBtn.addEventListener("click", () => setDrawer(false));
+      if (adminsBtn) {
+        adminsBtn.addEventListener("click", () => {
+          setDrawer(false);
+          showModal("adminsModal");
+        });
+      }
+      if (panelBtn) {
+        panelBtn.addEventListener("click", () => {
+          setDrawer(false);
+          showModal("panelModal");
+        });
+      }
+
+      document.querySelectorAll("[data-close]").forEach((btn) => {
+        btn.addEventListener("click", () => hideModal(btn.getAttribute("data-close")));
+      });
+
+      document.querySelectorAll(".modal").forEach((modal) => {
+        modal.addEventListener("click", (e) => {
+          if (e.target === modal) modal.classList.remove("show");
+        });
+      });
+    })();
+  </script>
+
+  <!-- سكربت التحاضير والبيانات -->
+  <script>
     const grid = document.getElementById("grid");
     const totalCount = document.getElementById("totalCount");
     const statusDot = document.getElementById("statusDot");
@@ -561,43 +618,6 @@
     let activeSubject = "الكل";
     let itemsList = [];
     let unlockedAdmin = false;
-
-    function toggleDrawer(open) {
-      drawer.classList.toggle("show", open);
-      backdrop.classList.toggle("show", open);
-    }
-
-    function openModal(id) {
-      document.getElementById(id).classList.add("show");
-    }
-
-    function closeModal(id) {
-      document.getElementById(id).classList.remove("show");
-    }
-
-    document.getElementById("btnMenuOpen").onclick = () => toggleDrawer(true);
-    document.getElementById("btnMenuClose").onclick = () => toggleDrawer(false);
-    backdrop.onclick = () => toggleDrawer(false);
-
-    document.getElementById("btnGoHome").onclick = () => toggleDrawer(false);
-    document.getElementById("btnGoAdmins").onclick = () => {
-      toggleDrawer(false);
-      openModal("adminsModal");
-    };
-    document.getElementById("btnGoPanel").onclick = () => {
-      toggleDrawer(false);
-      openModal("panelModal");
-    };
-
-    document.querySelectorAll("[data-close]").forEach((btn) => {
-      btn.onclick = () => closeModal(btn.dataset.close);
-    });
-
-    document.querySelectorAll(".modal").forEach((m) => {
-      m.onclick = (e) => {
-        if (e.target === m) m.classList.remove("show");
-      };
-    });
 
     function esc(text) {
       return String(text || "")
@@ -649,38 +669,38 @@
           <div class="card-body">${esc(item.content)}</div>
           <div class="card-foot">
             <span>بواسطة: ${esc(item.publisher || "المشرف")}</span>
-            ${unlockedAdmin ? `<button class="del-btn" data-del="${esc(item.id)}">حذف</button>` : ""}
+            ${unlockedAdmin ? `<button class="del-btn" type="button" data-del="${esc(item.id)}">حذف</button>` : ""}
           </div>
         </article>
       `).join("");
 
       if (unlockedAdmin) {
         document.querySelectorAll("[data-del]").forEach((btn) => {
-          btn.onclick = async () => {
+          btn.addEventListener("click", async () => {
             if (!confirm("هل تريد حذف هذا التحضير؟")) return;
-            const id = btn.dataset.del;
+            const id = btn.getAttribute("data-del");
             if (window.__rtdbDelete) {
               await window.__rtdbDelete(id);
             } else {
               await fetch(`${dbBaseUrl}/${id}.json`, { method: "DELETE" });
               await fetchRestFallback();
             }
-          };
+          });
         });
       }
     }
 
     document.querySelectorAll(".chip").forEach((chip) => {
-      chip.onclick = () => {
+      chip.addEventListener("click", () => {
         document.querySelectorAll(".chip").forEach((c) => c.classList.remove("active"));
         chip.classList.add("active");
-        activeSubject = chip.dataset.sub;
+        activeSubject = chip.getAttribute("data-sub");
         drawCards();
-      };
+      });
     });
 
     const expectedCode = atob("MjAyMzAyMDI0MDIwMjU=");
-    document.getElementById("authBtn").onclick = () => {
+    document.getElementById("authBtn").addEventListener("click", () => {
       const val = document.getElementById("secretInput").value.trim();
       const fb = document.getElementById("authFeedback");
       if (val === expectedCode) {
@@ -693,45 +713,10 @@
       } else {
         fb.textContent = "الرمز السري غير صحيح.";
       }
-    };
+    });
 
-    document.getElementById("sendBtn").onclick = async () => {
+    document.getElementById("sendBtn").addEventListener("click", async () => {
       const fb = document.getElementById("sendFeedback");
       const subject = document.getElementById("subInput").value;
       const publisher = document.getElementById("authorInput").value;
-      const title = document.getElementById("titleInput").value.trim();
-      const content = document.getElementById("bodyInput").value.trim();
-
-      if (!title || !content) {
-        fb.className = "feedback err";
-        fb.textContent = "يرجى إدخال عنوان التحضير وتفاصيله.";
-        return;
-      }
-
-      const payload = {
-        subject,
-        publisher,
-        title,
-        content,
-        dateText: new Date().toLocaleDateString("ar-IQ"),
-        createdAt: Date.now()
-      };
-
-      try {
-        fb.className = "feedback";
-        fb.textContent = "جاري النشر...";
-        if (window.__rtdbPush) {
-          await window.__rtdbPush(payload);
-        } else {
-          const res = await fetch(`${dbBaseUrl}.json`, {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify(payload)
-          });
-          if (!res.ok) throw new Error("REST failed");
-          await fetchRestFallback();
-        }
-        document.getElementById("titleInput").value = "";
-        document.getElementById("bodyInput").value = "";
-        fb.className = "feedback ok";
-        fb.textContent
+      const title = document.
