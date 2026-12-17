@@ -160,20 +160,6 @@
       color: var(--accent);
     }
 
-    .drawer-credit {
-      margin-top: auto;
-      padding-top: 0.85rem;
-      border-top: 1px solid var(--border-subtle);
-      text-align: center;
-      font-size: 0.85rem;
-      font-weight: 800;
-      color: var(--text-muted);
-    }
-
-    .drawer-credit strong {
-      color: var(--accent);
-    }
-
     main {
       max-width: 960px;
       margin: 0 auto;
@@ -436,10 +422,6 @@
       font-weight: 800;
       color: var(--text-muted);
     }
-
-    footer strong {
-      color: var(--accent);
-    }
   </style>
 </head>
 <body>
@@ -466,9 +448,6 @@
     <button class="drawer-btn active" id="btnGoHome">الرئيسية (التحاضير)</button>
     <button class="drawer-btn" id="btnGoAdmins">المشرفون المعتمدون</button>
     <button class="drawer-btn" id="btnGoPanel">لوحة نشر التحاضير</button>
-    <div class="drawer-credit">
-      تطوير: <strong>رضوان وائل</strong>
-    </div>
   </aside>
 
   <main>
@@ -567,7 +546,7 @@
   </div>
 
   <footer>
-    منصة تحاضير الخامس العلمي (شعبة ب) — تطوير <strong>رضوان وائل</strong>
+    منصة تحاضير الخامس العلمي (شعبة ب)
   </footer>
 
   <script>
@@ -577,6 +556,7 @@
     const totalCount = document.getElementById("totalCount");
     const statusDot = document.getElementById("statusDot");
     const statusLabel = document.getElementById("statusLabel");
+    const dbBaseUrl = "https://tagav-e3b21-default-rtdb.firebaseio.com/preparations";
 
     let activeSubject = "الكل";
     let itemsList = [];
@@ -627,6 +607,26 @@
         .replace(/"/g, "&quot;");
     }
 
+    function setItemsFromObject(raw) {
+      itemsList = raw
+        ? Object.entries(raw)
+            .map(([id, val]) => ({ id, ...val }))
+            .sort((a, b) => (Number(b.createdAt) || 0) - (Number(a.createdAt) || 0))
+        : [];
+      drawCards();
+    }
+
+    async function fetchRestFallback() {
+      try {
+        const res = await fetch(`${dbBaseUrl}.json`);
+        if (!res.ok) return;
+        const data = await res.json();
+        statusDot.className = "dot ok";
+        statusLabel.textContent = "متصل — المزامنة الفورية مفعّلة";
+        setItemsFromObject(data);
+      } catch (_) {}
+    }
+
     function drawCards() {
       const visible = activeSubject === "الكل"
         ? itemsList
@@ -654,11 +654,16 @@
         </article>
       `).join("");
 
-      if (unlockedAdmin && window.__rtdbDelete) {
+      if (unlockedAdmin) {
         document.querySelectorAll("[data-del]").forEach((btn) => {
           btn.onclick = async () => {
-            if (confirm("هل تريد حذف هذا التحضير؟")) {
-              await window.__rtdbDelete(btn.dataset.del);
+            if (!confirm("هل تريد حذف هذا التحضير؟")) return;
+            const id = btn.dataset.del;
+            if (window.__rtdbDelete) {
+              await window.__rtdbDelete(id);
+            } else {
+              await fetch(`${dbBaseUrl}/${id}.json`, { method: "DELETE" });
+              await fetchRestFallback();
             }
           };
         });
@@ -703,46 +708,30 @@
         return;
       }
 
-      if (!window.__rtdbPush) {
-        fb.className = "feedback err";
-        fb.textContent = "قاعدة البيانات غير جاهزة حالياً، تأكد من الاتصال بالإنترنت.";
-        return;
-      }
+      const payload = {
+        subject,
+        publisher,
+        title,
+        content,
+        dateText: new Date().toLocaleDateString("ar-IQ"),
+        createdAt: Date.now()
+      };
 
       try {
         fb.className = "feedback";
         fb.textContent = "جاري النشر...";
-        await window.__rtdbPush({
-          subject,
-          publisher,
-          title,
-          content,
-          dateText: new Date().toLocaleDateString("ar-IQ"),
-          createdAt: Date.now()
-        });
+        if (window.__rtdbPush) {
+          await window.__rtdbPush(payload);
+        } else {
+          const res = await fetch(`${dbBaseUrl}.json`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload)
+          });
+          if (!res.ok) throw new Error("REST failed");
+          await fetchRestFallback();
+        }
         document.getElementById("titleInput").value = "";
         document.getElementById("bodyInput").value = "";
         fb.className = "feedback ok";
-        fb.textContent = "تم النشر بنجاح ويظهر للجميع الآن.";
-      } catch (e) {
-        fb.className = "feedback err";
-        fb.textContent = "تعذر النشر، حاول مرة أخرى.";
-      }
-    };
-
-    drawCards();
-  </script>
-
-  <script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
-    import {
-      getDatabase,
-      ref,
-      push,
-      onValue,
-      remove,
-      serverTimestamp
-    } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-database.js";
-
-    const dot = document.getElementById("statusDot");
-    const label = document.getElementById
+        fb.textContent
