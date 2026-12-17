@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تحاضير الخامس علمي</title>
+    <style>
+        :root {
+            --bg-dark: #070d19;
+            --bg-card: #0f1b33;
+            --accent-gold: #f5c542;
+            --accent-gold-hover: #ffda6a;
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --white-box: #ffffff;
+            --danger: #ef4444;
+            --success: #10b981;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: radial-gradient(circle at top center, #142850 0%, var(--bg-dark) 75%);
+            min-height: 100vh;
+            color: var(--text-main);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* زر الثلاث خطوط أعلى اليسار */
+        .menu-btn {
+            position: fixed;
+            top: 22px;
+            left: 22px;
+            z-index: 1001;
+            width: 48px;
+            height: 48px;
+            background: rgba(15, 27, 51, 0.85);
+            border: 1.5px solid rgba(245, 197, 66, 0.5);
+            border-radius: 12px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            gap: 6px;
+            cursor: pointer;
+            backdrop-filter: blur(8px);
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+        }
+
+        .menu-btn:hover {
+            border-color: var(--accent-gold);
+            background: rgba(245, 197, 66, 0.15);
+            transform: scale(1.05);
+        }
+
+        .menu-btn span {
+            width: 24px;
+            height: 2.5px;
+            background-color: var(--accent-gold);
+            border-radius: 2px;
+            transition: 0.3s ease;
+        }
+
+        /* خلفية التعتيم عند فتح القائمة */
+        .overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.65);
+            backdrop-filter: blur(4px);
+            z-index: 999;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+        }
+
+        .overlay.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        /* القائمة الجانبية */
+        .sidebar {
+            position: fixed;
+            top: 0;
+            left: -320px;
+            width: 300px;
+            max-width: 85vw;
+            height: 100vh;
+            background: linear-gradient(180deg, #0c172b 0%, #070d19 100%);
+            border-right: 1px solid rgba(245, 197, 66, 0.25);
+            z-index: 1000;
+            padding: 85px 22px 30px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            transition: left 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 10px 0 30px rgba(0, 0, 0, 0.6);
+        }
+
+        .sidebar.active {
+            left: 0;
+        }
+
+        .sidebar-title {
+            font-size: 13px;
+            color: var(--text-muted);
+            letter-spacing: 0.5px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            padding-bottom: 10px;
+        }
+
+        .sidebar-btn {
+            width: 100%;
+            background: rgba(245, 197, 66, 0.1);
+            border: 1px solid rgba(245, 197, 66, 0.4);
+            color: var(--accent-gold);
+            padding: 14px 16px;
+            border-radius: 12px;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            transition: 0.3s ease;
+        }
+
+        .sidebar-btn:hover {
+            background: var(--accent-gold);
+            color: #070d19;
+        }
+
+        /* المحتوى الرئيسي */
+        .container {
+            width: 100%;
+            max-width: 680px;
+            padding: 85px 20px 50px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+
+        .badge {
+            display: inline-block;
+            background: rgba(245, 197, 66, 0.12);
+            color: var(--accent-gold);
+            border: 1px solid rgba(245, 197, 66, 0.35);
+            padding: 6px 18px;
+            border-radius: 50px;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 16px;
+        }
+
+        h1 {
+            font-size: 36px;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            background: linear-gradient(90deg, #ffffff 0%, var(--accent-gold) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 22px;
+            text-shadow: 0 4px 20px rgba(245, 197, 66, 0.15);
+        }
+
+        /* بطاقة المشرفين والمطور في الوسط */
+        .credits-card {
+            width: 100%;
+            background: rgba(15, 27, 51, 0.75);
+            border: 1px solid rgba(245, 197, 66, 0.25);
+            border-radius: 14px;
+            padding: 16px 20px;
+            margin-bottom: 30px;
+            backdrop-filter: blur(10px);
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+        }
+
+        .credit-line {
+            font-size: 15px;
+            color: var(--text-main);
+            font-weight: 500;
+        }
+
+        .credit-line span {
+            color: var(--accent-gold);
+            font-weight: 700;
+            margin-left: 6px;
+        }
+
+        /* الخانة البيضاء لتحاضير اليوم */
+        .white-box {
+            width: 100%;
+            background: var(--white-box);
+            color: #0f172a;
+            border-radius: 18px;
+            overflow: hidden;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+            border: 2px solid var(--accent-gold);
+            text-align: right;
+        }
+
+        .white-box-header {
+            background: linear-gradient(90deg, #0f1b33 0%, #1d3566 100%);
+            color: var(--accent-gold);
+            padding: 18px 24px;
+            font-size: 20px;
+            font-weight: 800;
+            text-align: center;
+            border-bottom: 3px solid var(--accent-gold);
+        }
+
+        .homework-content {
+            padding: 28px 24px;
+            font-size: 17px;
+            line-height: 1.9;
+            white-space: pre-wrap;
+            min-height: 180px;
+            color: #1e293b;
+            font-weight: 500;
+        }
+
+        /* نافذة المشرفين (Modal) */
+        .modal {
+            position: fixed;
+            inset: 0;
+            display: none;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            z-index: 1002;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-card {
+            width: 100%;
+            max-width: 480px;
+            background: #0f1b33;
+            border: 1.5px solid var(--accent-gold);
+            border-radius: 18px;
+            padding: 26px;
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.8);
+            position: relative;
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 16px;
+            left: 18px;
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            font-size: 24px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .close-modal:hover {
+            color: var(--danger);
+        }
+
+        .modal-title {
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--accent-gold);
+            margin-bottom: 18px;
+            text-align: center;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            background: #070d19;
+            border: 1.5px solid rgba(255, 255, 255, 0.15);
+            color: #ffffff;
+            padding: 13px 15px;
+            border-radius: 10px;
+            font-size: 15px;
+            outline: none;
+            transition: 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            border-color: var(--accent-gold);
+        }
+
+        .form-group textarea {
+            min-height: 150px;
+            resize: vertical;
+            line-height: 1.6;
+        }
+
+        .action-btn {
+            background: linear-gradient(90deg, #e5b32a 0%, var(--accent-gold) 100%);
+            color: #070d19;
+            border: none;
+            padding: 13px;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 800;
+            cursor: pointer;
+            transition: 0.25s;
+        }
+
+        .action-btn:hover {
+            filter: brightness(1.08);
+            transform: translateY(-1px);
+        }
+
+        .msg {
+            font-size: 14px;
+            text-align: center;
+            margin-top: 8px;
+            display: none;
+            font-weight: 600;
+        }
+
+        .msg.error { color: #f87171; }
+        .msg.success { color: #34d399; }
+
+        @media (max-width: 480px) {
+            h1 { font-size: 28px; }
+            .credit-line { font-size: 14px; }
+            .homework-content { font-size: 16px; padding: 20px 18px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- زر الثلاث خطوط أعلى اليسار -->
+    <button class="menu-btn" onclick="toggleMenu()" aria-label="القائمة">
+        <span></span>
+        <span></span>
+        <span></span>
+    </button>
+
+    <!-- طبقة التعتيم -->
+    <div class="overlay" id="overlay" onclick="closeAll()"></div>
+
+    <!-- القائمة الجانبية -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-title">القائمة الرئيسية</div>
+        <button class="sidebar-btn" onclick="openAdminModal()">
+            🔒 قائمة المشرفين
+        </button>
+    </aside>
+
+    <!-- المحتوى الرئيسي -->
+    <main class="container">
+        <div class="badge">الصف الخامس العلمي • شعبة ب</div>
+        <h1>تحاضير الخامس علمي</h1>
+
+        <!-- أسماء المشرفين والمطور في الوسط -->
+        <div class="credits-card">
+            <div class="credit-line"><span>المشرف:</span> حسين علي هادي ، حسين محمد خضير</div>
+            <div class="credit-line"><span>المطور:</span> رضوان وائل</div>
+        </div>
+
+        <!-- الخانة البيضاء لتحاضير اليوم -->
+        <section class="white-box">
+            <div class="white-box-header">تحاضير - اليوم</div>
+            <div class="homework-content" id="displayContent">لا توجد تحاضير مضافة حالياً.</div>
+        </section>
+    </main>
+
+    <!-- نافذة المشرفين (Login + Editor) -->
+    <div class="modal" id="adminModal">
+        <div class="modal-card">
+            <button class="close-modal" onclick="closeAll()">&times;</button>
+            <div class="modal-title" id="modalTitle">🔒 دخول المشرفين</div>
+
+            <!-- شاشة الرمز -->
+            <div class="form-group" id="loginPanel">
+                <input type="password" id="adminPin" placeholder="أدخل رمز المشرفين...">
+                <button class="action-btn" onclick="checkPin()">دخول</button>
+                <div class="msg error" id="errorMsg">الرمز غير صحيح!</div>
+            </div>
+
+            <!-- شاشة تعديل التحاضير -->
+            <div class="form-group" id="editorPanel" style="display: none;">
+                <textarea id="homeworkInput" placeholder="اكتب تحاضير اليوم هنا..."></textarea>
+                <button class="action-btn" onclick="saveHomework()">نشر التحاضير</button>
+                <div class="msg success" id="successMsg">تم تحديث التحاضير بنجاح!</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // متغير مموّه للرمز السري
+        const _x9k2m_val = "20230202402025";
+
+        const sidebar = document.getElementById('sidebar');
+        const overlay = document.getElementById('overlay');
+        const adminModal = document.getElementById('adminModal');
+        const loginPanel = document.getElementById('loginPanel');
+        const editorPanel = document.getElementById('editorPanel');
+        const modalTitle = document.getElementById('modalTitle');
+
+        // فتح وإغلاق القائمة الجانبية
+        function toggleMenu() {
+            sidebar.classList.toggle('active');
+            overlay.classList.toggle('active');
+        }
+
+        // فتح نافذة المشرفين من القائمة الجانبية
+        function openAdminModal() {
+            sidebar.classList.remove('active');
+            adminModal.classList.add('active');
+            overlay.classList.add('active');
+            loginPanel.style.display = 'flex';
+            editorPanel.style.display = 'none';
+            modalTitle.textContent = "🔒 دخول المشرفين";
+            document.getElementById('errorMsg').style.display = 'none';
+            document.getElementById('adminPin').value = '';
+        }
+
+        // إغلاق القائمة والنافذة
+        function closeAll() {
+            sidebar.classList.remove('active');
+            adminModal.classList.remove('active');
+            overlay.classList.remove('active');
+        }
+
+        // التحقق من الرمز السري
+        function checkPin() {
+            const pin = document.getElementById('adminPin').value;
+            const errorMsg = document.getElementById('errorMsg');
+
+            if (pin === _x9k2m_val) {
+                loginPanel.style.display = 'none';
+                editorPanel.style.display = 'flex';
+                modalTitle.textContent = "✏️ تعديل ونشر التحاضير";
+                errorMsg.style.display = 'none';
+                document.getElementById('adminPin').value = '';
+                document.getElementById('homeworkInput').value =
+                    document.getElementById('displayContent').textContent === "لا توجد تحاضير مضافة حالياً."
+                        ? ""
+                        : document.getElementById('displayContent').textContent;
+            } else {
+                errorMsg.style.display = 'block';
+            }
+        }
+
+        // نشر النص مباشرة في الموقع بدون تخزين طويل المدى
+        function saveHomework() {
+            const newText = document.getElementById('homeworkInput').value;
+            const displayContent = document.getElementById('displayContent');
+            const successMsg = document.getElementById('successMsg');
+
+            displayContent.textContent = newText.trim() === ''
+                ? "لا توجد تحاضير مضافة حالياً."
+                : newText;
+
+            successMsg.style.display = 'block';
+            setTimeout(() => {
+                successMsg.style.display = 'none';
+                closeAll();
+            }, 900);
+        }
+    </script>
+
+</body>
+</html>
