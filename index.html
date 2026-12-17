@@ -1,0 +1,748 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>تحاضير الخامس العلمي - شعبة ب</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-main: #09090b;
+      --bg-card: #121216;
+      --bg-elevated: #1a1a20;
+      --border-subtle: rgba(255, 255, 255, 0.08);
+      --border-gold: rgba(212, 175, 55, 0.35);
+      --accent: #d4af37;
+      --accent-soft: rgba(212, 175, 55, 0.14);
+      --text-main: #f4f4f5;
+      --text-muted: #a1a1aa;
+      --success: #22c55e;
+      --danger: #ef4444;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Cairo', system-ui, -apple-system, sans-serif;
+    }
+
+    body {
+      background-color: #09090b;
+      color: #f4f4f5;
+      min-height: 100vh;
+      line-height: 1.7;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(9, 9, 11, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 1rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .brand h1 {
+      font-size: 1.2rem;
+      font-weight: 900;
+      color: var(--text-main);
+    }
+
+    .brand p {
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--accent);
+    }
+
+    .menu-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      cursor: pointer;
+    }
+
+    .menu-btn span {
+      width: 22px;
+      height: 2.5px;
+      background: var(--accent);
+      border-radius: 2px;
+      display: block;
+    }
+
+    .backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.7);
+      z-index: 45;
+      display: none;
+    }
+
+    .backdrop.show {
+      display: block;
+    }
+
+    .drawer {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: min(310px, 85vw);
+      height: 100vh;
+      background: var(--bg-card);
+      border-right: 1px solid var(--border-subtle);
+      z-index: 50;
+      padding: 1.35rem 1.15rem;
+      display: none;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .drawer.show {
+      display: flex;
+    }
+
+    .drawer-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border-subtle);
+      padding-bottom: 0.85rem;
+    }
+
+    .drawer-top h2 {
+      font-size: 1.1rem;
+      font-weight: 900;
+      color: var(--accent);
+    }
+
+    .x-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-main);
+      font-size: 1.2rem;
+      font-weight: 900;
+      cursor: pointer;
+    }
+
+    .drawer-btn {
+      width: 100%;
+      text-align: right;
+      padding: 0.85rem 1rem;
+      border-radius: 10px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-main);
+      font-size: 0.95rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .drawer-btn:hover,
+    .drawer-btn.active {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .drawer-credit {
+      margin-top: auto;
+      padding-top: 0.85rem;
+      border-top: 1px solid var(--border-subtle);
+      text-align: center;
+      font-size: 0.85rem;
+      font-weight: 800;
+      color: var(--text-muted);
+    }
+
+    .drawer-credit strong {
+      color: var(--accent);
+    }
+
+    main {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 1.5rem 1.25rem 3rem;
+    }
+
+    .status-strip {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 0.75rem 1rem;
+      margin-bottom: 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      font-size: 0.85rem;
+      font-weight: 800;
+    }
+
+    .dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--accent);
+      display: inline-block;
+      margin-left: 6px;
+    }
+
+    .dot.ok {
+      background: var(--success);
+    }
+
+    .dot.err {
+      background: var(--danger);
+    }
+
+    .filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .chip {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-muted);
+      padding: 0.42rem 0.9rem;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .chip.active,
+    .chip:hover {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(275px, 1fr));
+      gap: 1rem;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      padding: 1.2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.7rem;
+    }
+
+    .card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+
+    .badge {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid var(--border-gold);
+      padding: 0.18rem 0.65rem;
+      border-radius: 6px;
+      font-size: 0.78rem;
+      font-weight: 900;
+    }
+
+    .date {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .card h3 {
+      font-size: 1.08rem;
+      font-weight: 900;
+      color: var(--text-main);
+    }
+
+    .card-body {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: #d4d4d8;
+      white-space: pre-wrap;
+    }
+
+    .card-foot {
+      margin-top: auto;
+      padding-top: 0.7rem;
+      border-top: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: var(--text-muted);
+    }
+
+    .del-btn {
+      background: rgba(239, 68, 68, 0.14);
+      border: 1px solid rgba(239, 68, 68, 0.4);
+      color: #fca5a5;
+      padding: 0.25rem 0.6rem;
+      border-radius: 6px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .empty {
+      grid-column: 1 / -1;
+      text-align: center;
+      background: var(--bg-card);
+      border: 1px dashed var(--border-subtle);
+      border-radius: 14px;
+      padding: 2.5rem 1.25rem;
+      color: var(--text-muted);
+      font-weight: 800;
+    }
+
+    .modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.78);
+      z-index: 70;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+    }
+
+    .modal.show {
+      display: flex;
+    }
+
+    .modal-box {
+      width: 100%;
+      max-width: 450px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-gold);
+      border-radius: 16px;
+      padding: 1.4rem;
+      max-height: 88vh;
+      overflow-y: auto;
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 1.1rem;
+    }
+
+    .modal-head h3 {
+      font-size: 1.1rem;
+      font-weight: 900;
+      color: var(--accent);
+    }
+
+    .admin-row {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      padding: 0.85rem 1rem;
+      margin-bottom: 0.65rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-weight: 800;
+    }
+
+    .field {
+      margin-bottom: 0.95rem;
+    }
+
+    .field label {
+      display: block;
+      font-size: 0.84rem;
+      font-weight: 800;
+      color: var(--text-muted);
+      margin-bottom: 0.35rem;
+    }
+
+    .input {
+      width: 100%;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      padding: 0.72rem 0.85rem;
+      color: var(--text-main);
+      font-size: 0.92rem;
+      font-weight: 700;
+      outline: none;
+    }
+
+    .input:focus {
+      border-color: var(--accent);
+    }
+
+    textarea.input {
+      min-height: 105px;
+      resize: vertical;
+    }
+
+    .submit-btn {
+      width: 100%;
+      background: var(--accent);
+      color: #09090b;
+      border: none;
+      border-radius: 10px;
+      padding: 0.82rem 1rem;
+      font-size: 0.95rem;
+      font-weight: 900;
+      cursor: pointer;
+    }
+
+    .feedback {
+      margin-top: 0.7rem;
+      text-align: center;
+      font-size: 0.85rem;
+      font-weight: 800;
+    }
+
+    .feedback.err { color: #fca5a5; }
+    .feedback.ok { color: #86efac; }
+
+    footer {
+      text-align: center;
+      padding: 1.4rem 1rem;
+      border-top: 1px solid var(--border-subtle);
+      font-size: 0.85rem;
+      font-weight: 800;
+      color: var(--text-muted);
+    }
+
+    footer strong {
+      color: var(--accent);
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="brand">
+      <h1>تحاضير الخامس العلمي</h1>
+      <p>شعبة (ب) • مزامنة مباشرة</p>
+    </div>
+    <button class="menu-btn" id="btnMenuOpen" aria-label="القائمة">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+  </header>
+
+  <div class="backdrop" id="backdrop"></div>
+
+  <aside class="drawer" id="drawer">
+    <div class="drawer-top">
+      <h2>القائمة الرئيسية</h2>
+      <button class="x-btn" id="btnMenuClose" aria-label="إغلاق">×</button>
+    </div>
+    <button class="drawer-btn active" id="btnGoHome">الرئيسية (التحاضير)</button>
+    <button class="drawer-btn" id="btnGoAdmins">المشرفون المعتمدون</button>
+    <button class="drawer-btn" id="btnGoPanel">لوحة نشر التحاضير</button>
+    <div class="drawer-credit">
+      تطوير: <strong>رضوان وائل</strong>
+    </div>
+  </aside>
+
+  <main>
+    <div class="status-strip">
+      <div>
+        <span class="dot" id="statusDot"></span>
+        <span id="statusLabel">جاري التحميل...</span>
+      </div>
+      <span id="totalCount">0 تحضير</span>
+    </div>
+
+    <div class="filters" id="filters">
+      <button class="chip active" data-sub="الكل">الكل</button>
+      <button class="chip" data-sub="الأحياء">الأحياء</button>
+      <button class="chip" data-sub="الكيمياء">الكيمياء</button>
+      <button class="chip" data-sub="الفيزياء">الفيزياء</button>
+      <button class="chip" data-sub="الرياضيات">الرياضيات</button>
+      <button class="chip" data-sub="اللغة العربية">اللغة العربية</button>
+      <button class="chip" data-sub="اللغة الإنكليزية">اللغة الإنكليزية</button>
+      <button class="chip" data-sub="الحاسوب">الحاسوب</button>
+      <button class="chip" data-sub="أخرى">أخرى</button>
+    </div>
+
+    <section class="grid" id="grid">
+      <div class="empty">لا توجد تحاضير منشورة حالياً.</div>
+    </section>
+  </main>
+
+  <div class="modal" id="adminsModal">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3>المشرفون المعتمدون</h3>
+        <button class="x-btn" data-close="adminsModal">×</button>
+      </div>
+      <div class="admin-row">
+        <span>حسين علي هادي</span>
+        <span class="badge">مشرف</span>
+      </div>
+      <div class="admin-row">
+        <span>حسين محمد خضير</span>
+        <span class="badge">مشرف</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal" id="panelModal">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3 id="panelHeading">دخول المشرفين</h3>
+        <button class="x-btn" data-close="panelModal">×</button>
+      </div>
+
+      <div id="authBox">
+        <div class="field">
+          <label for="secretInput">الرمز السري</label>
+          <input type="password" id="secretInput" class="input" placeholder="أدخل الرمز السري" />
+        </div>
+        <button class="submit-btn" id="authBtn">دخول</button>
+        <div class="feedback err" id="authFeedback"></div>
+      </div>
+
+      <div id="composerBox" style="display: none;">
+        <div class="field">
+          <label for="subInput">المادة</label>
+          <select id="subInput" class="input">
+            <option value="الأحياء">الأحياء</option>
+            <option value="الكيمياء">الكيمياء</option>
+            <option value="الفيزياء">الفيزياء</option>
+            <option value="الرياضيات">الرياضيات</option>
+            <option value="اللغة العربية">اللغة العربية</option>
+            <option value="اللغة الإنكليزية">اللغة الإنكليزية</option>
+            <option value="الحاسوب">الحاسوب</option>
+            <option value="أخرى">أخرى</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="authorInput">اسم المشرف الناشر</label>
+          <select id="authorInput" class="input">
+            <option value="حسين علي هادي">حسين علي هادي</option>
+            <option value="حسين محمد خضير">حسين محمد خضير</option>
+            <option value="رضوان وائل">رضوان وائل</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="titleInput">عنوان التحضير</label>
+          <input type="text" id="titleInput" class="input" placeholder="مثال: الفصل الثاني - الدرس الأول" />
+        </div>
+        <div class="field">
+          <label for="bodyInput">تفاصيل التحضير</label>
+          <textarea id="bodyInput" class="input" placeholder="اكتب الصفحات والأسئلة والملاحظات..."></textarea>
+        </div>
+        <button class="submit-btn" id="sendBtn">نشر التحضير</button>
+        <div class="feedback" id="sendFeedback"></div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    منصة تحاضير الخامس العلمي (شعبة ب) — تطوير <strong>رضوان وائل</strong>
+  </footer>
+
+  <script>
+    const drawer = document.getElementById("drawer");
+    const backdrop = document.getElementById("backdrop");
+    const grid = document.getElementById("grid");
+    const totalCount = document.getElementById("totalCount");
+    const statusDot = document.getElementById("statusDot");
+    const statusLabel = document.getElementById("statusLabel");
+
+    let activeSubject = "الكل";
+    let itemsList = [];
+    let unlockedAdmin = false;
+
+    function toggleDrawer(open) {
+      drawer.classList.toggle("show", open);
+      backdrop.classList.toggle("show", open);
+    }
+
+    function openModal(id) {
+      document.getElementById(id).classList.add("show");
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.remove("show");
+    }
+
+    document.getElementById("btnMenuOpen").onclick = () => toggleDrawer(true);
+    document.getElementById("btnMenuClose").onclick = () => toggleDrawer(false);
+    backdrop.onclick = () => toggleDrawer(false);
+
+    document.getElementById("btnGoHome").onclick = () => toggleDrawer(false);
+    document.getElementById("btnGoAdmins").onclick = () => {
+      toggleDrawer(false);
+      openModal("adminsModal");
+    };
+    document.getElementById("btnGoPanel").onclick = () => {
+      toggleDrawer(false);
+      openModal("panelModal");
+    };
+
+    document.querySelectorAll("[data-close]").forEach((btn) => {
+      btn.onclick = () => closeModal(btn.dataset.close);
+    });
+
+    document.querySelectorAll(".modal").forEach((m) => {
+      m.onclick = (e) => {
+        if (e.target === m) m.classList.remove("show");
+      };
+    });
+
+    function esc(text) {
+      return String(text || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function drawCards() {
+      const visible = activeSubject === "الكل"
+        ? itemsList
+        : itemsList.filter((item) => item.subject === activeSubject);
+
+      totalCount.textContent = `${visible.length} تحضير`;
+
+      if (!visible.length) {
+        grid.innerHTML = `<div class="empty">لا توجد تحاضير منشورة في هذا القسم حالياً.</div>`;
+        return;
+      }
+
+      grid.innerHTML = visible.map((item) => `
+        <article class="card">
+          <div class="card-top">
+            <span class="badge">${esc(item.subject)}</span>
+            <span class="date">${esc(item.dateText || "")}</span>
+          </div>
+          <h3>${esc(item.title)}</h3>
+          <div class="card-body">${esc(item.content)}</div>
+          <div class="card-foot">
+            <span>بواسطة: ${esc(item.publisher || "المشرف")}</span>
+            ${unlockedAdmin ? `<button class="del-btn" data-del="${esc(item.id)}">حذف</button>` : ""}
+          </div>
+        </article>
+      `).join("");
+
+      if (unlockedAdmin && window.__rtdbDelete) {
+        document.querySelectorAll("[data-del]").forEach((btn) => {
+          btn.onclick = async () => {
+            if (confirm("هل تريد حذف هذا التحضير؟")) {
+              await window.__rtdbDelete(btn.dataset.del);
+            }
+          };
+        });
+      }
+    }
+
+    document.querySelectorAll(".chip").forEach((chip) => {
+      chip.onclick = () => {
+        document.querySelectorAll(".chip").forEach((c) => c.classList.remove("active"));
+        chip.classList.add("active");
+        activeSubject = chip.dataset.sub;
+        drawCards();
+      };
+    });
+
+    const expectedCode = atob("MjAyMzAyMDI0MDIwMjU=");
+    document.getElementById("authBtn").onclick = () => {
+      const val = document.getElementById("secretInput").value.trim();
+      const fb = document.getElementById("authFeedback");
+      if (val === expectedCode) {
+        unlockedAdmin = true;
+        fb.textContent = "";
+        document.getElementById("authBox").style.display = "none";
+        document.getElementById("composerBox").style.display = "block";
+        document.getElementById("panelHeading").textContent = "نشر تحضير جديد";
+        drawCards();
+      } else {
+        fb.textContent = "الرمز السري غير صحيح.";
+      }
+    };
+
+    document.getElementById("sendBtn").onclick = async () => {
+      const fb = document.getElementById("sendFeedback");
+      const subject = document.getElementById("subInput").value;
+      const publisher = document.getElementById("authorInput").value;
+      const title = document.getElementById("titleInput").value.trim();
+      const content = document.getElementById("bodyInput").value.trim();
+
+      if (!title || !content) {
+        fb.className = "feedback err";
+        fb.textContent = "يرجى إدخال عنوان التحضير وتفاصيله.";
+        return;
+      }
+
+      if (!window.__rtdbPush) {
+        fb.className = "feedback err";
+        fb.textContent = "قاعدة البيانات غير جاهزة حالياً، تأكد من الاتصال بالإنترنت.";
+        return;
+      }
+
+      try {
+        fb.className = "feedback";
+        fb.textContent = "جاري النشر...";
+        await window.__rtdbPush({
+          subject,
+          publisher,
+          title,
+          content,
+          dateText: new Date().toLocaleDateString("ar-IQ"),
+          createdAt: Date.now()
+        });
+        document.getElementById("titleInput").value = "";
+        document.getElementById("bodyInput").value = "";
+        fb.className = "feedback ok";
+        fb.textContent = "تم النشر بنجاح ويظهر للجميع الآن.";
+      } catch (e) {
+        fb.className = "feedback err";
+        fb.textContent = "تعذر النشر، حاول مرة أخرى.";
+      }
+    };
+
+    drawCards();
+  </script>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import {
+      getDatabase,
+      ref,
+      push,
+      onValue,
+      remove,
+      serverTimestamp
+    } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-database.js";
+
+    const dot = document.getElementById("statusDot");
+    const label = document.getElementById
