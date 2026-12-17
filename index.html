@@ -40,7 +40,7 @@
       position: sticky;
       top: 0;
       z-index: 30;
-      background: rgba(9, 9, 11, 0.92);
+      background: rgba(9, 9, 11, 0.94);
       backdrop-filter: blur(10px);
       border-bottom: 1px solid var(--border-subtle);
       padding: 1rem 1.25rem;
@@ -549,7 +549,7 @@
     منصة تحاضير الخامس العلمي (شعبة ب)
   </footer>
 
-  <!-- سكربت القائمة والنوافذ مستقل حتى يشتغل دائماً -->
+  <!-- 1. سكربت القائمة والنوافذ -->
   <script>
     (function () {
       const drawer = document.getElementById("drawer");
@@ -571,17 +571,35 @@
         if (el) el.classList.remove("show");
       }
 
+      function hideAllModals() {
+        document.querySelectorAll(".modal").forEach((m) => m.classList.remove("show"));
+      }
+
       const openBtn = document.getElementById("btnMenuOpen");
       const closeBtn = document.getElementById("btnMenuClose");
       const homeBtn = document.getElementById("btnGoHome");
       const adminsBtn = document.getElementById("btnGoAdmins");
       const panelBtn = document.getElementById("btnGoPanel");
 
-      if (openBtn) openBtn.addEventListener("click", () => setDrawer(true));
-      if (closeBtn) closeBtn.addEventListener("click", () => setDrawer(false));
-      if (backdrop) backdrop.addEventListener("click", () => setDrawer(false));
+      if (openBtn) {
+        openBtn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          setDrawer(true);
+        });
+      }
+      if (closeBtn) {
+        closeBtn.addEventListener("click", () => setDrawer(false));
+      }
+      if (backdrop) {
+        backdrop.addEventListener("click", () => setDrawer(false));
+      }
 
-      if (homeBtn) homeBtn.addEventListener("click", () => setDrawer(false));
+      if (homeBtn) {
+        homeBtn.addEventListener("click", () => {
+          setDrawer(false);
+          hideAllModals();
+        });
+      }
       if (adminsBtn) {
         adminsBtn.addEventListener("click", () => {
           setDrawer(false);
@@ -604,119 +622,118 @@
           if (e.target === modal) modal.classList.remove("show");
         });
       });
+
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") {
+          setDrawer(false);
+          hideAllModals();
+        }
+      });
     })();
   </script>
 
-  <!-- سكربت التحاضير والبيانات -->
+  <!-- 2. سكربت التحاضير والبيانات -->
   <script>
-    const grid = document.getElementById("grid");
-    const totalCount = document.getElementById("totalCount");
-    const statusDot = document.getElementById("statusDot");
-    const statusLabel = document.getElementById("statusLabel");
-    const dbBaseUrl = "https://tagav-e3b21-default-rtdb.firebaseio.com/preparations";
+    (function () {
+      const grid = document.getElementById("grid");
+      const totalCount = document.getElementById("totalCount");
+      const statusDot = document.getElementById("statusDot");
+      const statusLabel = document.getElementById("statusLabel");
+      const dbBaseUrl = "https://tagav-e3b21-default-rtdb.firebaseio.com/preparations";
 
-    let activeSubject = "الكل";
-    let itemsList = [];
-    let unlockedAdmin = false;
+      let activeSubject = "الكل";
+      let itemsList = [];
+      let unlockedAdmin = false;
 
-    function esc(text) {
-      return String(text || "")
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;");
-    }
+      function esc(text) {
+        return String(text || "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
 
-    function setItemsFromObject(raw) {
-      itemsList = raw
-        ? Object.entries(raw)
-            .map(([id, val]) => ({ id, ...val }))
-            .sort((a, b) => (Number(b.createdAt) || 0) - (Number(a.createdAt) || 0))
-        : [];
-      drawCards();
-    }
-
-    async function fetchRestFallback() {
-      try {
-        const res = await fetch(`${dbBaseUrl}.json`);
-        if (!res.ok) return;
-        const data = await res.json();
+      function markConnected() {
         statusDot.className = "dot ok";
         statusLabel.textContent = "متصل — المزامنة الفورية مفعّلة";
-        setItemsFromObject(data);
-      } catch (_) {}
-    }
-
-    function drawCards() {
-      const visible = activeSubject === "الكل"
-        ? itemsList
-        : itemsList.filter((item) => item.subject === activeSubject);
-
-      totalCount.textContent = `${visible.length} تحضير`;
-
-      if (!visible.length) {
-        grid.innerHTML = `<div class="empty">لا توجد تحاضير منشورة في هذا القسم حالياً.</div>`;
-        return;
       }
 
-      grid.innerHTML = visible.map((item) => `
-        <article class="card">
-          <div class="card-top">
-            <span class="badge">${esc(item.subject)}</span>
-            <span class="date">${esc(item.dateText || "")}</span>
-          </div>
-          <h3>${esc(item.title)}</h3>
-          <div class="card-body">${esc(item.content)}</div>
-          <div class="card-foot">
-            <span>بواسطة: ${esc(item.publisher || "المشرف")}</span>
-            ${unlockedAdmin ? `<button class="del-btn" type="button" data-del="${esc(item.id)}">حذف</button>` : ""}
-          </div>
-        </article>
-      `).join("");
+      function setItemsFromObject(raw) {
+        itemsList = raw
+          ? Object.entries(raw)
+              .map(([id, val]) => ({ id, ...val }))
+              .sort((a, b) => (Number(b.createdAt) || 0) - (Number(a.createdAt) || 0))
+          : [];
+        drawCards();
+      }
 
-      if (unlockedAdmin) {
-        document.querySelectorAll("[data-del]").forEach((btn) => {
-          btn.addEventListener("click", async () => {
-            if (!confirm("هل تريد حذف هذا التحضير؟")) return;
-            const id = btn.getAttribute("data-del");
-            if (window.__rtdbDelete) {
-              await window.__rtdbDelete(id);
-            } else {
-              await fetch(`${dbBaseUrl}/${id}.json`, { method: "DELETE" });
-              await fetchRestFallback();
-            }
+      window.__appSetItems = (raw) => {
+        markConnected();
+        setItemsFromObject(raw);
+      };
+
+      window.__appSetError = (msg) => {
+        if (itemsList.length === 0) {
+          statusDot.className = "dot err";
+          statusLabel.textContent = msg || "تعذر الاتصال بقاعدة البيانات";
+        }
+      };
+
+      async function fetchRestFallback() {
+        try {
+          const res = await fetch(`${dbBaseUrl}.json`);
+          if (!res.ok) throw new Error("HTTP " + res.status);
+          const data = await res.json();
+          markConnected();
+          setItemsFromObject(data);
+        } catch (_) {
+          window.__appSetError("تعذر الاتصال بقاعدة البيانات");
+        }
+      }
+
+      function drawCards() {
+        const visible = activeSubject === "الكل"
+          ? itemsList
+          : itemsList.filter((item) => item.subject === activeSubject);
+
+        totalCount.textContent = `${visible.length} تحضير`;
+
+        if (!visible.length) {
+          grid.innerHTML = `<div class="empty">لا توجد تحاضير منشورة في هذا القسم حالياً.</div>`;
+          return;
+        }
+
+        grid.innerHTML = visible.map((item) => `
+          <article class="card">
+            <div class="card-top">
+              <span class="badge">${esc(item.subject)}</span>
+              <span class="date">${esc(item.dateText || "")}</span>
+            </div>
+            <h3>${esc(item.title)}</h3>
+            <div class="card-body">${esc(item.content)}</div>
+            <div class="card-foot">
+              <span>بواسطة: ${esc(item.publisher || "المشرف")}</span>
+              ${unlockedAdmin ? `<button class="del-btn" type="button" data-del="${esc(item.id)}">حذف</button>` : ""}
+            </div>
+          </article>
+        `).join("");
+
+        if (unlockedAdmin) {
+          document.querySelectorAll("[data-del]").forEach((btn) => {
+            btn.addEventListener("click", async () => {
+              if (!confirm("هل تريد حذف هذا التحضير؟")) return;
+              const id = btn.getAttribute("data-del");
+              if (window.__rtdbDelete) {
+                await window.__rtdbDelete(id);
+              } else {
+                await fetch(`${dbBaseUrl}/${id}.json`, { method: "DELETE" });
+                await fetchRestFallback();
+              }
+            });
           });
-        });
+        }
       }
-    }
 
-    document.querySelectorAll(".chip").forEach((chip) => {
-      chip.addEventListener("click", () => {
-        document.querySelectorAll(".chip").forEach((c) => c.classList.remove("active"));
-        chip.classList.add("active");
-        activeSubject = chip.getAttribute("data-sub");
-        drawCards();
-      });
-    });
-
-    const expectedCode = atob("MjAyMzAyMDI0MDIwMjU=");
-    document.getElementById("authBtn").addEventListener("click", () => {
-      const val = document.getElementById("secretInput").value.trim();
-      const fb = document.getElementById("authFeedback");
-      if (val === expectedCode) {
-        unlockedAdmin = true;
-        fb.textContent = "";
-        document.getElementById("authBox").style.display = "none";
-        document.getElementById("composerBox").style.display = "block";
-        document.getElementById("panelHeading").textContent = "نشر تحضير جديد";
-        drawCards();
-      } else {
-        fb.textContent = "الرمز السري غير صحيح.";
-      }
-    });
-
-    document.getElementById("sendBtn").addEventListener("click", async () => {
-      const fb = document.getElementById("sendFeedback");
-      const subject = document.getElementById("subInput").value;
-      const publisher = document.getElementById("authorInput").value;
-      const title = document.
+      document.querySelectorAll(".chip").forEach((chip) => {
+        chip.addEventListener("click", () => {
+          document.querySelectorAll(".chip").forEach((c) => c.classList.remove("activ
