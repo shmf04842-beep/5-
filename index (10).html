@@ -1,0 +1,1510 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>تحاضير الخامس العلمي - شعبة ب</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-main: #09090b;
+      --bg-card: #121216;
+      --bg-elevated: #1a1a20;
+      --border-subtle: rgba(255, 255, 255, 0.08);
+      --border-gold: rgba(212, 175, 55, 0.35);
+      --accent: #d4af37;
+      --accent-soft: rgba(212, 175, 55, 0.14);
+      --text-main: #f4f4f5;
+      --text-muted: #a1a1aa;
+      --success: #22c55e;
+      --danger: #ef4444;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Cairo', system-ui, -apple-system, sans-serif;
+    }
+
+    body {
+      background-color: #09090b;
+      color: #f4f4f5;
+      min-height: 100vh;
+      line-height: 1.7;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(9, 9, 11, 0.94);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border-subtle);
+      padding: 1rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .brand h1 {
+      font-size: 1.2rem;
+      font-weight: 900;
+      color: var(--text-main);
+    }
+
+    .brand p {
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--accent);
+    }
+
+    .menu-btn {
+      position: relative;
+      width: 44px;
+      height: 44px;
+      border-radius: 10px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      cursor: pointer;
+    }
+
+    .menu-btn span {
+      width: 22px;
+      height: 2.5px;
+      background: var(--accent);
+      border-radius: 2px;
+      display: block;
+    }
+
+    .menu-badge {
+      position: absolute;
+      top: -5px;
+      right: -5px;
+      min-width: 19px;
+      height: 19px;
+      padding: 0 5px;
+      border-radius: 999px;
+      background: var(--accent);
+      color: #09090b;
+      font-size: 0.7rem;
+      font-weight: 900;
+      display: none;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .menu-badge.show {
+      display: flex;
+    }
+
+    .backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.7);
+      z-index: 45;
+      display: none;
+    }
+
+    .backdrop.show {
+      display: block;
+    }
+
+    .drawer {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: min(310px, 85vw);
+      height: 100vh;
+      background: var(--bg-card);
+      border-right: 1px solid var(--border-subtle);
+      z-index: 50;
+      padding: 1.35rem 1.15rem;
+      display: none;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .drawer.show {
+      display: flex;
+    }
+
+    .drawer-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border-subtle);
+      padding-bottom: 0.85rem;
+      margin-bottom: 0.25rem;
+    }
+
+    .drawer-top h2 {
+      font-size: 1.1rem;
+      font-weight: 900;
+      color: var(--accent);
+    }
+
+    .x-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-main);
+      font-size: 1.2rem;
+      font-weight: 900;
+      cursor: pointer;
+    }
+
+    .drawer-btn {
+      width: 100%;
+      text-align: right;
+      padding: 0.85rem 1rem;
+      border-radius: 10px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-main);
+      font-size: 0.95rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .drawer-btn:hover,
+    .drawer-btn.active {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .pill-count {
+      background: var(--accent);
+      color: #09090b;
+      border-radius: 999px;
+      padding: 0.05rem 0.5rem;
+      font-size: 0.75rem;
+      font-weight: 900;
+    }
+
+    main {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 1.5rem 1.25rem 3rem;
+    }
+
+    .status-strip {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 12px;
+      padding: 0.75rem 1rem;
+      margin-bottom: 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      font-size: 0.85rem;
+      font-weight: 800;
+      flex-wrap: wrap;
+    }
+
+    .dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--accent);
+      display: inline-block;
+      margin-left: 6px;
+    }
+
+    .dot.ok { background: var(--success); }
+    .dot.err { background: var(--danger); }
+
+    .filter-bar {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      margin-bottom: 1rem;
+      padding: 0.65rem 0.95rem;
+      background: var(--accent-soft);
+      border: 1px solid var(--border-gold);
+      border-radius: 10px;
+      font-size: 0.85rem;
+      font-weight: 800;
+      color: var(--accent);
+    }
+
+    .filter-bar.show {
+      display: flex;
+    }
+
+    .clear-filter-btn {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-main);
+      border-radius: 7px;
+      padding: 0.25rem 0.65rem;
+      font-size: 0.8rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 1rem;
+      gap: 0.75rem;
+    }
+
+    .section-head h2 {
+      font-size: 1.15rem;
+      font-weight: 900;
+      color: var(--accent);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(275px, 1fr));
+      gap: 1rem;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      padding: 1.2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.7rem;
+    }
+
+    .card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+
+    .badge {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid var(--border-gold);
+      padding: 0.18rem 0.65rem;
+      border-radius: 6px;
+      font-size: 0.78rem;
+      font-weight: 900;
+    }
+
+    .date {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text-muted);
+    }
+
+    .card h3 {
+      font-size: 1.08rem;
+      font-weight: 900;
+      color: var(--text-main);
+    }
+
+    .card-body {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: #d4d4d8;
+      white-space: pre-wrap;
+    }
+
+    .note-link {
+      display: inline-block;
+      margin-top: 0.25rem;
+      color: var(--accent);
+      font-size: 0.85rem;
+      font-weight: 800;
+      text-decoration: underline;
+      word-break: break-all;
+    }
+
+    .card-foot {
+      margin-top: auto;
+      padding-top: 0.7rem;
+      border-top: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: var(--text-muted);
+    }
+
+    .del-btn {
+      background: rgba(239, 68, 68, 0.14);
+      border: 1px solid rgba(239, 68, 68, 0.4);
+      color: #fca5a5;
+      padding: 0.25rem 0.6rem;
+      border-radius: 6px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .schedule-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 1rem;
+    }
+
+    .day-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: 14px;
+      padding: 1.1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .day-title {
+      font-size: 1.05rem;
+      font-weight: 900;
+      color: var(--accent);
+      border-bottom: 1px solid var(--border-subtle);
+      padding-bottom: 0.45rem;
+    }
+
+    .subjects-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+
+    .subject-chip {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-main);
+      border-radius: 8px;
+      padding: 0.35rem 0.7rem;
+      font-size: 0.86rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .subject-chip:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .empty {
+      grid-column: 1 / -1;
+      text-align: center;
+      background: var(--bg-card);
+      border: 1px dashed var(--border-subtle);
+      border-radius: 14px;
+      padding: 2.5rem 1.25rem;
+      color: var(--text-muted);
+      font-weight: 800;
+    }
+
+    .modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.78);
+      z-index: 70;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+    }
+
+    .modal.show {
+      display: flex;
+    }
+
+    .modal-box {
+      width: 100%;
+      max-width: 460px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-gold);
+      border-radius: 16px;
+      padding: 1.4rem;
+      max-height: 88vh;
+      overflow-y: auto;
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 1.1rem;
+    }
+
+    .modal-head h3 {
+      font-size: 1.1rem;
+      font-weight: 900;
+      color: var(--accent);
+    }
+
+    .session-bar {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      padding: 0.65rem 0.85rem;
+      margin-bottom: 0.95rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      font-size: 0.82rem;
+      font-weight: 800;
+    }
+
+    .session-email {
+      color: var(--accent);
+      word-break: break-all;
+    }
+
+    .logout-btn {
+      background: rgba(239, 68, 68, 0.14);
+      border: 1px solid rgba(239, 68, 68, 0.4);
+      color: #fca5a5;
+      border-radius: 8px;
+      padding: 0.3rem 0.65rem;
+      font-size: 0.78rem;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .mode-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .mode-tab {
+      padding: 0.6rem;
+      border-radius: 9px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-muted);
+      font-size: 0.88rem;
+      font-weight: 900;
+      cursor: pointer;
+    }
+
+    .mode-tab.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .admin-row {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      padding: 0.85rem 1rem;
+      margin-bottom: 0.65rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-weight: 800;
+    }
+
+    .field {
+      margin-bottom: 0.95rem;
+    }
+
+    .field label {
+      display: block;
+      font-size: 0.84rem;
+      font-weight: 800;
+      color: var(--text-muted);
+      margin-bottom: 0.35rem;
+    }
+
+    .input {
+      width: 100%;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border-subtle);
+      border-radius: 10px;
+      padding: 0.72rem 0.85rem;
+      color: var(--text-main);
+      font-size: 0.92rem;
+      font-weight: 700;
+      outline: none;
+    }
+
+    .input:focus {
+      border-color: var(--accent);
+    }
+
+    textarea.input {
+      min-height: 155px;
+      resize: vertical;
+    }
+
+    .submit-btn {
+      width: 100%;
+      background: var(--accent);
+      color: #09090b;
+      border: none;
+      border-radius: 10px;
+      padding: 0.82rem 1rem;
+      font-size: 0.95rem;
+      font-weight: 900;
+      cursor: pointer;
+    }
+
+    .submit-btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
+    .feedback {
+      margin-top: 0.7rem;
+      text-align: center;
+      font-size: 0.85rem;
+      font-weight: 800;
+    }
+
+    .feedback.err { color: #fca5a5; }
+    .feedback.ok { color: #86efac; }
+
+    footer {
+      text-align: center;
+      padding: 1.4rem 1rem;
+      border-top: 1px solid var(--border-subtle);
+      font-size: 0.85rem;
+      font-weight: 800;
+      color: var(--text-muted);
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="brand">
+      <h1>تحاضير الخامس العلمي</h1>
+      <p>شعبة (ب) • مزامنة مباشرة</p>
+    </div>
+    <button class="menu-btn" id="btnMenuOpen" type="button" aria-label="القائمة">
+      <span></span>
+      <span></span>
+      <span></span>
+      <span class="menu-badge" id="menuNotesBadge">0</span>
+    </button>
+  </header>
+
+  <div class="backdrop" id="backdrop"></div>
+
+  <aside class="drawer" id="drawer">
+    <div class="drawer-top">
+      <h2>القائمة الرئيسية</h2>
+      <button class="x-btn" id="btnMenuClose" type="button" aria-label="إغلاق">×</button>
+    </div>
+    <button class="drawer-btn active" id="btnGoHome" type="button">
+      <span>التحاضير اليومية</span>
+    </button>
+    <button class="drawer-btn" id="btnGoSchedule" type="button">
+      <span>أيام الجدول</span>
+    </button>
+    <button class="drawer-btn" id="btnGoNotes" type="button">
+      <span>الملاحظات</span>
+      <span class="pill-count" id="drawerNotesCount" style="display:none;">0</span>
+    </button>
+    <button class="drawer-btn" id="btnGoAdmins" type="button">
+      <span>المشرفون المعتمدون</span>
+    </button>
+    <button class="drawer-btn" id="btnGoPanel" type="button">
+      <span>لوحة المشرفين</span>
+    </button>
+  </aside>
+
+  <main>
+    <div class="status-strip">
+      <div>
+        <span class="dot" id="statusDot"></span>
+        <span id="statusLabel">جاري التحميل...</span>
+      </div>
+      <span id="totalCount">0 تحضير</span>
+    </div>
+
+    <div class="filter-bar" id="filterBar">
+      <span id="filterText">تصفية حسب المادة</span>
+      <button class="clear-filter-btn" id="btnClearFilter" type="button">عرض الكل</button>
+    </div>
+
+    <!-- قسم التحاضير -->
+    <section id="viewPreparations">
+      <div class="section-head">
+        <h2>التحاضير اليومية</h2>
+      </div>
+      <div class="grid" id="grid">
+        <div class="empty">لا توجد تحاضير منشورة حالياً.</div>
+      </div>
+    </section>
+
+    <!-- قسم أيام الجدول -->
+    <section id="viewSchedule" style="display: none;">
+      <div class="section-head">
+        <h2>أيام الجدول — خامس علمي (ب)</h2>
+      </div>
+      <div class="schedule-grid" id="scheduleGrid"></div>
+    </section>
+
+    <!-- قسم الملاحظات -->
+    <section id="viewNotes" style="display: none;">
+      <div class="section-head">
+        <h2>ملاحظات المشرفين</h2>
+      </div>
+      <div class="grid" id="notesGrid">
+        <div class="empty">لا توجد ملاحظات منشورة حالياً.</div>
+      </div>
+    </section>
+  </main>
+
+  <div class="modal" id="adminsModal">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3>المشرفون المعتمدون</h3>
+        <button class="x-btn" type="button" data-close="adminsModal">×</button>
+      </div>
+      <div class="admin-row"><span>حسين علي هادي</span><span class="badge">مشرف</span></div>
+      <div class="admin-row"><span>حسين محمد خضير</span><span class="badge">مشرف</span></div>
+      <div class="admin-row"><span>حيدر علي اسامة</span><span class="badge">مشرف</span></div>
+      <div class="admin-row"><span>حسين علي ناظم</span><span class="badge">مشرف</span></div>
+      <div class="admin-row"><span>راجي محمد ابراهيم</span><span class="badge">مشرف</span></div>
+      <div class="admin-row"><span>حسين علي محمد جواد</span><span class="badge">مشرف</span></div>
+      <div class="admin-row"><span>حسين لؤي فليح</span><span class="badge">مشرف</span></div>
+      <div class="admin-row"><span>حيدر مرتضى فالح</span><span class="badge">مشرف</span></div>
+    </div>
+  </div>
+
+  <div class="modal" id="panelModal">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3 id="panelHeading">دخول المشرفين</h3>
+        <button class="x-btn" type="button" data-close="panelModal">×</button>
+      </div>
+
+      <div id="authBox">
+        <div class="field">
+          <label for="emailInput">البريد الإلكتروني للمشرف</label>
+          <input type="email" id="emailInput" class="input" autocomplete="email" placeholder="أدخل البريد الإلكتروني" />
+        </div>
+        <div class="field">
+          <label for="passwordInput">كلمة المرور</label>
+          <input type="password" id="passwordInput" class="input" autocomplete="current-password" placeholder="أدخل كلمة المرور" />
+        </div>
+        <button class="submit-btn" id="authBtn" type="button">تسجيل الدخول</button>
+        <div class="feedback err" id="authFeedback"></div>
+      </div>
+
+      <div id="composerBox" style="display: none;">
+        <div class="session-bar">
+          <span>متصل كـ: <span class="session-email" id="currentAdminEmail">—</span></span>
+          <button class="logout-btn" id="logoutBtn" type="button">تسجيل خروج</button>
+        </div>
+
+        <div class="mode-tabs">
+          <button class="mode-tab active" id="tabPrep" type="button">نشر تحضير</button>
+          <button class="mode-tab" id="tabNote" type="button">نشر ملاحظة</button>
+        </div>
+
+        <div id="prepForm">
+          <div class="field">
+            <label for="daySelect">اليوم (ينزل جدول المواد تلقائياً)</label>
+            <select id="daySelect" class="input">
+              <option value="">-- اختر اليوم --</option>
+              <option value="الأحد">الأحد</option>
+              <option value="الإثنين">الإثنين</option>
+              <option value="الثلاثاء">الثلاثاء</option>
+              <option value="الأربعاء">الأربعاء</option>
+              <option value="الخميس">الخميس</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="authorInput">اسم المشرف الناشر</label>
+            <select id="authorInput" class="input">
+              <option value="حسين علي هادي">حسين علي هادي</option>
+              <option value="حسين محمد خضير">حسين محمد خضير</option>
+              <option value="حيدر علي اسامة">حيدر علي اسامة</option>
+              <option value="حسين علي ناظم">حسين علي ناظم</option>
+              <option value="راجي محمد ابراهيم">راجي محمد ابراهيم</option>
+              <option value="حسين علي محمد جواد">حسين علي محمد جواد</option>
+              <option value="حسين لؤي فليح">حسين لؤي فليح</option>
+              <option value="حيدر مرتضى فالح">حيدر مرتضى فالح</option>
+              <option value="رضوان وائل">رضوان وائل</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="titleInput">عنوان التحضير</label>
+            <input type="text" id="titleInput" class="input" placeholder="مثال: تحضير اليوم الأحد" />
+          </div>
+          <div class="field">
+            <label for="bodyInput">تفاصيل التحضير</label>
+            <textarea id="bodyInput" class="input" placeholder="اختر اليوم من الأعلى لينزل الجدول هنا، ثم اكتب التحضير أمام كل مادة..."></textarea>
+          </div>
+          <button class="submit-btn" id="sendBtn" type="button">نشر التحضير</button>
+          <div class="feedback" id="sendFeedback"></div>
+        </div>
+
+        <div id="noteForm" style="display: none;">
+          <div class="field">
+            <label for="noteAuthorInput">اسم المشرف الناشر</label>
+            <select id="noteAuthorInput" class="input">
+              <option value="حسين علي هادي">حسين علي هادي</option>
+              <option value="حسين محمد خضير">حسين محمد خضير</option>
+              <option value="حيدر علي اسامة">حيدر علي اسامة</option>
+              <option value="حسين علي ناظم">حسين علي ناظم</option>
+              <option value="راجي محمد ابراهيم">راجي محمد ابراهيم</option>
+              <option value="حسين علي محمد جواد">حسين علي محمد جواد</option>
+              <option value="حسين لؤي فليح">حسين لؤي فليح</option>
+              <option value="حيدر مرتضى فالح">حيدر مرتضى فالح</option>
+              <option value="رضوان وائل">رضوان وائل</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="noteTitleInput">عنوان الملاحظة (اختياري)</label>
+            <input type="text" id="noteTitleInput" class="input" placeholder="مثال: تنبيه بخصوص امتحان الكيمياء" />
+          </div>
+          <div class="field">
+            <label for="noteBodyInput">نص الملاحظة</label>
+            <textarea id="noteBodyInput" class="input" placeholder="اكتب الملاحظة التي ستظهر للطلاب في خانة الملاحظات..."></textarea>
+          </div>
+          <div class="field">
+            <label for="noteLinkInput">رابط خارجي / PDF (اختياري)</label>
+            <input type="url" id="noteLinkInput" class="input" placeholder="https://..." />
+          </div>
+          <button class="submit-btn" id="sendNoteBtn" type="button">نشر الملاحظة</button>
+          <div class="feedback" id="noteFeedback"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    منصة تحاضير الخامس العلمي (شعبة ب)
+  </footer>
+
+  <!-- 1. سكربت القائمة والنوافذ والتنقل -->
+  <script>
+    (function () {
+      const drawer = document.getElementById("drawer");
+      const backdrop = document.getElementById("backdrop");
+
+      const viewPreps = document.getElementById("viewPreparations");
+      const viewSchedule = document.getElementById("viewSchedule");
+      const viewNotes = document.getElementById("viewNotes");
+
+      const navButtons = {
+        preparations: document.getElementById("btnGoHome"),
+        schedule: document.getElementById("btnGoSchedule"),
+        notes: document.getElementById("btnGoNotes")
+      };
+
+      function setDrawer(open) {
+        if (!drawer || !backdrop) return;
+        drawer.classList.toggle("show", Boolean(open));
+        backdrop.classList.toggle("show", Boolean(open));
+      }
+
+      function showModal(id) {
+        const el = document.getElementById(id);
+        if (el) el.classList.add("show");
+      }
+
+      function hideModal(id) {
+        const el = document.getElementById(id);
+        if (el) el.classList.remove("show");
+      }
+
+      function hideAllModals() {
+        document.querySelectorAll(".modal").forEach((m) => m.classList.remove("show"));
+      }
+
+      function switchView(viewName) {
+        viewPreps.style.display = viewName === "preparations" ? "block" : "none";
+        viewSchedule.style.display = viewName === "schedule" ? "block" : "none";
+        viewNotes.style.display = viewName === "notes" ? "block" : "none";
+
+        Object.entries(navButtons).forEach(([key, btn]) => {
+          if (btn) btn.classList.toggle("active", key === viewName);
+        });
+
+        if (viewName === "notes" && window.__markNotesSeen) {
+          window.__markNotesSeen();
+        }
+        if (window.__updateCounterLabel) {
+          window.__updateCounterLabel();
+        }
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      window.__switchView = switchView;
+
+      document.getElementById("btnMenuOpen").addEventListener("click", (e) => {
+        e.stopPropagation();
+        setDrawer(true);
+      });
+      document.getElementById("btnMenuClose").addEventListener("click", () => setDrawer(false));
+      backdrop.addEventListener("click", () => setDrawer(false));
+
+      navButtons.preparations.addEventListener("click", () => {
+        setDrawer(false);
+        hideAllModals();
+        switchView("preparations");
+      });
+
+      navButtons.schedule.addEventListener("click", () => {
+        setDrawer(false);
+        hideAllModals();
+        switchView("schedule");
+      });
+
+      navButtons.notes.addEventListener("click", () => {
+        setDrawer(false);
+        hideAllModals();
+        switchView("notes");
+      });
+
+      document.getElementById("btnGoAdmins").addEventListener("click", () => {
+        setDrawer(false);
+        showModal("adminsModal");
+      });
+
+      document.getElementById("btnGoPanel").addEventListener("click", () => {
+        setDrawer(false);
+        showModal("panelModal");
+      });
+
+      document.querySelectorAll("[data-close]").forEach((btn) => {
+        btn.addEventListener("click", () => hideModal(btn.getAttribute("data-close")));
+      });
+
+      document.querySelectorAll(".modal").forEach((modal) => {
+        modal.addEventListener("click", (e) => {
+          if (e.target === modal) modal.classList.remove("show");
+        });
+      });
+
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") {
+          setDrawer(false);
+          hideAllModals();
+        }
+      });
+    })();
+  </script>
+
+  <!-- 2. سكربت التحاضير والملاحظات والجدول -->
+  <script>
+    (function () {
+      const SCHEDULE_DAYS = [
+        { day: "الأحد", subjects: ["رياضيات", "E", "اسلامية", "كيمياء", "عربي", "فيزياء"] },
+        { day: "الإثنين", subjects: ["رياضيات", "E", "كيمياء", "رياضة", "E", "احياء"] },
+        { day: "الثلاثاء", subjects: ["رياضيات", "حاسوب", "كيمياء", "E", "احياء", "اسلامية"] },
+        { day: "الأربعاء", subjects: ["رياضيات", "فيزياء", "عربي", "عربي", "فنية", "حاسوب"] },
+        { day: "الخميس", subjects: ["رياضيات", "عربي", "فيزياء", "E", "احياء"] }
+      ];
+
+      const grid = document.getElementById("grid");
+      const notesGrid = document.getElementById("notesGrid");
+      const scheduleGrid = document.getElementById("scheduleGrid");
+      const totalCount = document.getElementById("totalCount");
+      const statusDot = document.getElementById("statusDot");
+      const statusLabel = document.getElementById("statusLabel");
+      const filterBar = document.getElementById("filterBar");
+      const filterText = document.getElementById("filterText");
+      const menuNotesBadge = document.getElementById("menuNotesBadge");
+      const drawerNotesCount = document.getElementById("drawerNotesCount");
+
+      const rootDbUrl = "https://tagav-e3b21-default-rtdb.firebaseio.com";
+      const prepsUrl = `${rootDbUrl}/preparations`;
+      const notesUrl = `${rootDbUrl}/notes`;
+
+      let itemsList = [];
+      let notesList = [];
+      let unlockedAdmin = false;
+      let currentAdminEmail = "";
+      let activeSubjectFilter = "";
+      let activeView = "preparations";
+
+      function esc(text) {
+        return String(text || "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      function safeUrl(url) {
+        const trimmed = String(url || "").trim();
+        if (/^https?:\/\//i.test(trimmed)) return esc(trimmed);
+        return "";
+      }
+
+      function markConnected() {
+        statusDot.className = "dot ok";
+        statusLabel.textContent = "متصل — المزامنة الفورية مفعّلة";
+      }
+
+      function getCurrentView() {
+        if (document.getElementById("viewSchedule").style.display !== "none") return "schedule";
+        if (document.getElementById("viewNotes").style.display !== "none") return "notes";
+        return "preparations";
+      }
+
+      function updateCounterLabel() {
+        activeView = getCurrentView();
+        if (activeView === "notes") {
+          totalCount.textContent = `${notesList.length} ملاحظة`;
+        } else if (activeView === "schedule") {
+          totalCount.textContent = `${SCHEDULE_DAYS.length} أيام دراسية`;
+        } else {
+          const shown = activeSubjectFilter
+            ? itemsList.filter((i) => (i.subject || "").trim() === activeSubjectFilter).length
+            : itemsList.length;
+          totalCount.textContent = `${shown} تحضير`;
+        }
+      }
+      window.__updateCounterLabel = updateCounterLabel;
+
+      function updateNotesBadges() {
+        const seenAt = Number(localStorage.getItem("notes_seen_at") || 0);
+        const unread = notesList.filter((n) => (Number(n.createdAt) || 0) > seenAt).length;
+
+        if (notesList.length > 0) {
+          drawerNotesCount.style.display = "inline-block";
+          drawerNotesCount.textContent = String(notesList.length);
+        } else {
+          drawerNotesCount.style.display = "none";
+        }
+
+        if (unread > 0 && getCurrentView() !== "notes") {
+          menuNotesBadge.classList.add("show");
+          menuNotesBadge.textContent = String(unread);
+        } else {
+          menuNotesBadge.classList.remove("show");
+        }
+      }
+
+      window.__markNotesSeen = () => {
+        const latest = notesList.reduce((max, n) => Math.max(max, Number(n.createdAt) || 0), Date.now());
+        localStorage.setItem("notes_seen_at", String(latest));
+        updateNotesBadges();
+      };
+
+      function setItemsFromObject(raw) {
+        itemsList = raw
+          ? Object.entries(raw)
+              .map(([id, val]) => ({ id, ...val }))
+              .sort((a, b) => (Number(b.createdAt) || 0) - (Number(a.createdAt) || 0))
+          : [];
+        drawCards();
+        updateCounterLabel();
+      }
+
+      function setNotesFromObject(raw) {
+        notesList = raw
+          ? Object.entries(raw)
+              .map(([id, val]) => ({ id, ...val }))
+              .sort((a, b) => (Number(b.createdAt) || 0) - (Number(a.createdAt) || 0))
+          : [];
+        drawNotes();
+        updateNotesBadges();
+        updateCounterLabel();
+      }
+
+      window.__appSetItems = (raw) => {
+        markConnected();
+        setItemsFromObject(raw);
+      };
+
+      window.__appSetNotes = (raw) => {
+        markConnected();
+        setNotesFromObject(raw);
+      };
+
+      window.__appSetError = (msg) => {
+        if (itemsList.length === 0 && notesList.length === 0) {
+          statusDot.className = "dot err";
+          statusLabel.textContent = msg || "تعذر الاتصال بقاعدة البيانات";
+        }
+      };
+
+      window.__setAuthState = (user) => {
+        unlockedAdmin = Boolean(user);
+        currentAdminEmail = user && user.email ? user.email : "";
+
+        const authBox = document.getElementById("authBox");
+        const composerBox = document.getElementById("composerBox");
+        const emailLabel = document.getElementById("currentAdminEmail");
+        const heading = document.getElementById("panelHeading");
+        const isNoteTab = document.getElementById("tabNote").classList.contains("active");
+
+        if (unlockedAdmin) {
+          authBox.style.display = "none";
+          composerBox.style.display = "block";
+          if (emailLabel) emailLabel.textContent = currentAdminEmail;
+          if (heading) heading.textContent = isNoteTab ? "نشر ملاحظة للطلاب" : "نشر تحضير جديد";
+        } else {
+          authBox.style.display = "block";
+          composerBox.style.display = "none";
+          if (emailLabel) emailLabel.textContent = "—";
+          if (heading) heading.textContent = "دخول المشرفين";
+        }
+
+        drawCards();
+        drawNotes();
+      };
+
+      async function fetchRestFallback() {
+        try {
+          const [pRes, nRes] = await Promise.all([
+            fetch(`${prepsUrl}.json`),
+            fetch(`${notesUrl}.json`)
+          ]);
+          if (!pRes.ok && !nRes.ok) throw new Error("HTTP");
+          markConnected();
+          if (pRes.ok) setItemsFromObject(await pRes.json());
+          if (nRes.ok) setNotesFromObject(await nRes.json());
+        } catch (_) {
+          window.__appSetError("تعذر الاتصال بقاعدة البيانات");
+        }
+      }
+
+      function drawSchedule() {
+        scheduleGrid.innerHTML = SCHEDULE_DAYS.map((entry) => `
+          <article class="day-card">
+            <div class="day-title">${esc(entry.day)}</div>
+            <div class="subjects-wrap">
+              ${entry.subjects.map((sub) => `
+                <button class="subject-chip" type="button" data-sub="${esc(sub)}" data-day="${esc(entry.day)}">${esc(sub)}</button>
+              `).join("")}
+            </div>
+          </article>
+        `).join("");
+
+        scheduleGrid.querySelectorAll("[data-sub]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const sub = btn.getAttribute("data-sub");
+            const day = btn.getAttribute("data-day");
+            if (unlockedAdmin) {
+              const daySelect = document.getElementById("daySelect");
+              const bodyInput = document.getElementById("bodyInput");
+              if (daySelect && day) {
+                daySelect.value = day;
+                fillScheduleForDay(day, true);
+              }
+              if (bodyInput && sub && !bodyInput.value.includes(sub)) {
+                bodyInput.value = (bodyInput.value ? bodyInput.value + "\n" : "") + `${sub}: `;
+              }
+              document.getElementById("panelModal").classList.add("show");
+              return;
+            }
+            activeSubjectFilter = sub;
+            filterText.textContent = `تصفية التحاضير حسب المادة: ${sub}`;
+            filterBar.classList.add("show");
+            drawCards();
+            if (window.__switchView) window.__switchView("preparations");
+          });
+        });
+      }
+
+      function fillScheduleForDay(dayName, forceReplace) {
+        const entry = SCHEDULE_DAYS.find((d) => d.day === dayName);
+        if (!entry) return;
+        const titleInput = document.getElementById("titleInput");
+        const bodyInput = document.getElementById("bodyInput");
+        const lines = entry.subjects.map((sub, idx) => `${idx + 1}- ${sub}: `).join("\n");
+
+        if (titleInput && (forceReplace || !titleInput.value.trim() || titleInput.value.trim().startsWith("تحضير اليوم "))) {
+          titleInput.value = `تحضير اليوم ${entry.day}`;
+        }
+        if (bodyInput && (forceReplace || !bodyInput.value.trim())) {
+          bodyInput.value = lines;
+        }
+      }
+
+      document.getElementById("daySelect").addEventListener("change", (e) => {
+        const val = e.target.value;
+        if (!val) return;
+        fillScheduleForDay(val, true);
+      });
+
+      function drawCards() {
+        const list = activeSubjectFilter
+          ? itemsList.filter((item) => {
+              const sub = (item.subject || "").trim();
+              const content = (item.content || "");
+              return sub === activeSubjectFilter || content.includes(`${activeSubjectFilter}:`);
+            })
+          : itemsList;
+
+        if (!list.length) {
+          grid.innerHTML = `<div class="empty">${
+            activeSubjectFilter
+              ? `لا توجد تحاضير لمادة (${esc(activeSubjectFilter)}) حالياً.`
+              : "لا توجد تحاضير منشورة حالياً."
+          }</div>`;
+          return;
+        }
+
+        grid.innerHTML = list.map((item) => `
+          <article class="card">
+            <div class="card-top">
+              <span class="badge">${esc(item.subject || "تحضير")}</span>
+              <span class="date">${esc(item.dateText || "")}</span>
+            </div>
+            <h3>${esc(item.title)}</h3>
+            <div class="card-body">${esc(item.content)}</div>
+            <div class="card-foot">
+              <span>بواسطة: ${esc(item.publisher || "المشرف")}</span>
+              ${unlockedAdmin ? `<button class="del-btn" type="button" data-del-prep="${esc(item.id)}">حذف</button>` : ""}
+            </div>
+          </article>
+        `).join("");
+
+        if (unlockedAdmin) {
+          document.querySelectorAll("[data-del-prep]").forEach((btn) => {
+            btn.addEventListener("click", async () => {
+              if (!confirm("هل تريد حذف هذا التحضير؟")) return;
+              const id = btn.getAttribute("data-del-prep");
+              try {
+                if (!window.__rtdbDelete) throw new Error("Auth not ready");
+                await window.__rtdbDelete(id);
+              } catch (_) {
+                alert("تعذر الحذف، تأكد من تسجيل الدخول بحساب مشرف مفعل.");
+              }
+            });
+          });
+        }
+      }
+
+      function drawNotes() {
+        if (!notesList.length) {
+          notesGrid.innerHTML = `<div class="empty">لا توجد ملاحظات منشورة حالياً.</div>`;
+          return;
+        }
+
+        notesGrid.innerHTML = notesList.map((note) => {
+          const link = safeUrl(note.link);
+          return `
+            <article class="card">
+              <div class="card-top">
+                <span class="badge">ملاحظة مشرف</span>
+                <span class="date">${esc(note.dateText || "")}</span>
+              </div>
+              <h3>${esc(note.title || "تنبيه للشعبة")}</h3>
+              <div class="card-body">${esc(note.content)}</div>
+              ${link ? `<a class="note-link" href="${link}" target="_blank" rel="noopener noreferrer">فتح الرابط المرفق</a>` : ""}
+              <div class="card-foot">
+                <span>بواسطة: ${esc(note.publisher || "المشرف")}</span>
+                ${unlockedAdmin ? `<button class="del-btn" type="button" data-del-note="${esc(note.id)}">حذف</button>` : ""}
+              </div>
+            </article>
+          `;
+        }).join("");
+
+        if (unlockedAdmin) {
+          document.querySelectorAll("[data-del-note]").forEach((btn) => {
+            btn.addEventListener("click", async () => {
+              if (!confirm("هل تريد حذف هذه الملاحظة؟")) return;
+              const id = btn.getAttribute("data-del-note");
+              try {
+                if (!window.__rtdbNotesDelete) throw new Error("Auth not ready");
+                await window.__rtdbNotesDelete(id);
+              } catch (_) {
+                alert("تعذر الحذف، تأكد من تسجيل الدخول بحساب مشرف مفعل.");
+              }
+            });
+          });
+        }
+      }
+
+      document.getElementById("btnClearFilter").addEventListener("click", () => {
+        activeSubjectFilter = "";
+        filterBar.classList.remove("show");
+        drawCards();
+        updateCounterLabel();
+      });
+
+      const tabPrep = document.getElementById("tabPrep");
+      const tabNote = document.getElementById("tabNote");
+      const prepForm = document.getElementById("prepForm");
+      const noteForm = document.getElementById("noteForm");
+
+      tabPrep.addEventListener("click", () => {
+        tabPrep.classList.add("active");
+        tabNote.classList.remove("active");
+        prepForm.style.display = "block";
+        noteForm.style.display = "none";
+        document.getElementById("panelHeading").textContent = "نشر تحضير جديد";
+      });
+
+      tabNote.addEventListener("click", () => {
+        tabNote.classList.add("active");
+        tabPrep.classList.remove("active");
+        noteForm.style.display = "block";
+        prepForm.style.display = "none";
+        document.getElementById("panelHeading").textContent = "نشر ملاحظة للطلاب";
+      });
+
+      document.getElementById("authBtn").addEventListener("click", async () => {
+        const email = document.getElementById("emailInput").value.trim();
+        const password = document.getElementById("passwordInput").value;
+        const fb = document.getElementById("authFeedback");
+        const authBtn = document.getElementById("authBtn");
+
+        if (!email || !password) {
+          fb.className = "feedback err";
+          fb.textContent = "يرجى إدخال البريد الإلكتروني وكلمة المرور.";
+          return;
+        }
+
+        if (!window.__authSignIn) {
+          fb.className = "feedback err";
+          fb.textContent = "نظام المصادقة لم يكتمل تحميله بعد، أعد المحاولة.";
+          return;
+        }
+
+        try {
+          authBtn.disabled = true;
+          fb.className = "feedback";
+          fb.textContent = "جاري التحقق من الحساب...";
+          await window.__authSignIn(email, password);
+          document.getElementById("passwordInput").value = "";
+          fb.textContent = "";
+        } catch (err) {
+          fb.className = "feedback err";
+          const code = err && err.code ? err.code : "";
+          if (code === "auth/invalid-credential" || code === "auth/wrong-password" || code === "auth/user-not-found") {
+            fb.textContent = "البريد الإلكتروني أو كلمة المرور غير صحيحة.";
+          } else if (code === "auth/too-many-requests") {
+            fb.textContent = "تمت محاولات كثيرة، انتظر قليلاً ثم أعد المحاولة.";
+          } else {
+            fb.textContent = "تعذر تسجيل الدخول، تحقق من الحساب في Firebase.";
+          }
+        } finally {
+          authBtn.disabled = false;
+        }
+      });
+
+      document.getElementById("logoutBtn").addEventListener("click", async () => {
+        try {
+          if (window.__authSignOut) {
+            await window.__authSignOut();
+          }
+        } catch (_) {
+          alert("تعذر تسجيل الخروج حالياً.");
+        }
+      });
+
+      document.getElementById("sendBtn").addEventListener("click", async () => {
+        const fb = document.getElementById("sendFeedback");
+        const selectedDay = document.getElementById("daySelect").value.trim();
+        const subject = selectedDay ? `جدول ${selectedDay}` : "تحضير";
+        const publisher = document.getElementById("authorInput").value;
+        const title = document.getElementById("titleInput").value.trim() || (selectedDay ? `تحضير اليوم ${selectedDay}` : "");
+        const content = document.getElementById("bodyInput").value.trim();
+
+        if (!unlockedAdmin || !window.__rtdbPush) {
+          fb.className = "feedback err";
+          fb.textContent = "يجب تسجيل الدخول بحساب مشرف أولاً.";
+          return;
+        }
+
+        if (!title || !content) {
+          fb.className = "feedback err";
+          fb.textContent = "يرجى اختيار اليوم أو إدخال عنوان التحضير وتفاصيله.";
+          return;
+        }
+
+        const payload = {
+          subject,
+          publisher,
+          publisherEmail: currentAdminEmail,
+          title,
+          content,
+          dateText: new Date().toLocaleDateString("ar-IQ"),
+          createdAt: Date.now()
+        };
+
+        try {
+          fb.className = "feedback";
+          fb.textContent = "جاري النشر...";
+          await window.__rtdbPush(payload);
+          document.getElementById("daySelect").value = "";
+          document.getElementById("titleInput").value = "";
+          document.getElementById("bodyInput").value = "";
+          fb.className = "feedback ok";
+          fb.textContent = "تم النشر بنجاح ويظهر للجميع الآن.";
+        } catch (_) {
+          fb.className = "feedback err";
+          fb.textContent = "تعذر النشر، تأكد من صلاحية الحساب والاتصال.";
+        }
+      });
+
+      document.getElementById("sendNoteBtn").addEventListener("click", async () => {
+        const fb = document.getElementById("noteFeedback");
+        const publisher = document.getElementById("noteAuthorInput").value;
+        const title = document.getElementById("noteTitleInput").value.trim() || "تنبيه للشعبة";
+        const content = document.getElementById("noteBodyInput").value.trim();
+        const link = safeUrl(document.getElementById("noteLinkInput").value);
+
+        if (!unlockedAdmin || !window.__rtdbNotesPush) {
+          fb.className = "feedback err";
+          fb.textContent = "يجب تسجيل الدخول بحساب مشرف أولاً.";
+          return;
+        }
+
+        if (!content) {
+          fb.className = "feedback err";
+          fb.textContent = "يرجى كتابة نص الملاحظة.";
+          return;
+        }
+
+        const payload = {
+          publisher,
+          publisherEmail: currentAdminEmail,
+          title,
+          content,
+          link,
+          dateText: new Date().toLocaleDateString("ar-IQ"),
+          createdAt: Date.now()
+        };
+
+        try {
+          fb.className = "feedback";
+          fb.textContent = "جاري نشر الملاحظة...";
+          await window.__rtdbNotesPush(payload);
+          document.getElementById("noteTitleInput").value = "";
+          document.getElementById("noteBodyInput").value = "";
+          document.getElementById("noteLinkInput").value = "";
+          fb.className = "feedback ok";
+          fb.textContent = "تم نشر الملاحظة في خانة الملاحظات.";
+        } catch (_) {
+          fb.className = "feedback err";
+          fb.textContent = "تعذر نشر الملاحظة، تأكد من صلاحية الحساب والاتصال.";
+        }
+      });
+
+      drawSchedule();
+      drawCards();
+      drawNotes();
+      fetchRestFallback();
+    })();
+  </script>
+
+  <!-- 3. ربط Firebase Auth + Realtime Database (التحاضير + الملاحظات) -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import {
+      getAuth,
+      signInWithEmailAndPassword,
+      signOut,
+      onAuthStateChanged
+    } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import {
+      getDatabase,
+      ref,
+      push,
+      onValue,
+      remove,
+      serverTimestamp
+    } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-database.js";
+
+    try {
+      const firebaseConfig = {
+        apiKey: "AIzaSyCtgkhztTmmUi2mc7fNszcisdvg-ab3kV4",
+        authDomain: "tagav-e3b21.firebaseapp.com",
+        databaseURL: "https://tagav-e3b21-default-rtdb.firebaseio.com",
+        projectId: "tagav-e3b21",
+        storageBucket: "tagav-e3b21.firebasestorage.app",
+        messagingSenderId: "670129057199",
+        appId: "1:670129057199:web:7b107a895a90e65ccc935a",
+        measurementId: "G-8L3V6HNXXY"
+      };
+
+      const app = initializeApp(firebaseConfig);
+      const auth = getAuth(app);
+      const db = getDatabase(app);
+      const prepsRef = ref(db, "preparations");
+      const notesRef = ref(db, "notes");
+
+      window.__authSignIn = async (email, password) => {
+        await signInWithEmailAndPassword(auth, email, password);
+      };
+
+      window.__authSignOut = async () => {
+        await signOut(auth);
+      };
+
+      onAuthStateChanged(auth, (user) => {
+        if (window.__setAuthState) {
+          window.__setAuthState(user);
+        }
+      });
+
+      window.__rtdbPush = async (payload) => {
+        if (!auth.currentUser) throw new Error("Unauthenticated");
+        await push(prepsRef, {
+          ...payload,
+          createdAt: serverTimestamp()
+        });
+      };
+
+      window.__rtdbDelete = async (id) => {
+        if (!auth.currentUser) throw new Error("Unauthenticated");
+        await remove(ref(db, `preparations/${id}`));
+      };
+
+      window.__rtdbNotesPush = async (payload) => {
+        if (!auth.currentUser) throw new Error("Unauthenticated");
+        await push(notesRef, {
+          ...payload,
+          createdAt: serverTimestamp()
+        });
+      };
+
+      window.__rtdbNotesDelete = async (id) => {
+        if (!auth.currentUser) throw new Error("Unauthenticated");
+        await remove(ref(db, `notes/${id}`));
+      };
+
+      onValue(
+        prepsRef,
+        (snap) => {
+          if (window.__appSetItems) window.__appSetItems(snap.val());
+        },
+        () => {
+          if (window.__appSetError) window.__appSetError("تعذر الاتصال بقاعدة البيانات");
+        }
+      );
+
+      onValue(
+        notesRef,
+        (snap) => {
+          if (window.__appSetNotes) window.__appSetNotes(snap.val());
+        },
+        () => {
+          if (window.__appSetError) window.__appSetError("تعذر الاتصال بقاعدة البيانات");
+        }
+      );
+    } catch (_) {
+      if (window.__appSetError) window.__appSetError("خطأ في تهيئة الاتصال");
+    }
+  </script>
+</body>
+</html>
